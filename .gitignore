@@ -11,3 +11,8 @@
 # Python cache folders
 __pycache__/
 *.pyc
+
+# R workspace/history files, Office lock files, macOS files
+*.RData
+.Rhistory
+~$*
