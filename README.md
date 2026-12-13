@@ -46,14 +46,14 @@ Download the `ymaze_analysis` folder from GitHub: [link to repo]
 ```
 your_project/
 ├── data/                        ← Put your raw data here
-│   ├── NAV066/
-│   │   ├── coordinates_NAV066C.csv
-│   │   ├── coordinates_NAV066S.csv
-│   │   ├── preferences_NAV066C.csv
-│   │   └── preferences_NAV066S.csv
-│   ├── NAV067/
-│   │   ├── coordinates_NAV067.csv
-│   │   └── preferences_NAV067.csv
+│   ├── NAV900/
+│   │   ├── coordinates_NAV900C.csv
+│   │   ├── coordinates_NAV900S.csv
+│   │   ├── preferences_NAV900C.csv
+│   │   └── preferences_NAV900S.csv
+│   ├── NAV901/
+│   │   ├── coordinates_NAV901.csv
+│   │   └── preferences_NAV901.csv
 │   └── ...
 ├── output/                      ← Results will go here (create this folder)
 │
@@ -148,7 +148,7 @@ CSV files with columns (note: original files may have leading spaces):
 If a coordinate file contains multiple header rows (indicating the task was restarted), the pipeline automatically keeps only the data from the **last restart**. A log message will indicate when this occurs:
 
 ```
-Found 1 task restart(s) in coordinates_BNC21.csv, using data from last restart (row 236)
+Found 1 task restart(s) in coordinates_BNC99.csv, using data from last restart (row 236)
 ```
 
 ### Preference Files
@@ -182,14 +182,14 @@ If a participant stops mid-environment (incomplete), the last teleport still goe
 
 ```
 data/
-├── NAV066/
-│   ├── coordinates_NAV066C.csv
-│   ├── coordinates_NAV066S.csv
-│   ├── preferences_NAV066C.csv
-│   └── preferences_NAV066S.csv
-├── NAV067/
-│   ├── coordinates_NAV067.csv
-│   └── preferences_NAV067.csv
+├── NAV900/
+│   ├── coordinates_NAV900C.csv
+│   ├── coordinates_NAV900S.csv
+│   ├── preferences_NAV900C.csv
+│   └── preferences_NAV900S.csv
+├── NAV901/
+│   ├── coordinates_NAV901.csv
+│   └── preferences_NAV901.csv
 ├── _excluded/                    ← Ignored (starts with '_')
 │   └── NAV999/
 └── ...
@@ -209,48 +209,48 @@ Files must follow this naming pattern:
 
 | File Type | Pattern | Examples |
 |-----------|---------|----------|
-| Coordinates | `coordinates_SUBID[C\|S][_N].csv` | `coordinates_NAV066.csv`, `coordinates_NAV066C.csv`, `coordinates_NAV090S_2.csv` |
-| Preferences | `preferences_SUBID[C\|S][_N].csv` | `preferences_NAV066.csv`, `preferences_NAV066S.csv`, `preferences_NAV090S_2.csv` |
+| Coordinates | `coordinates_SUBID[C\|S][_N].csv` | `coordinates_NAV900.csv`, `coordinates_NAV900C.csv`, `coordinates_NAV902S_2.csv` |
+| Preferences | `preferences_SUBID[C\|S][_N].csv` | `preferences_NAV900.csv`, `preferences_NAV900S.csv`, `preferences_NAV902S_2.csv` |
 
 Where:
-- `SUBID` = Subject ID (e.g., `NAV066`, `BNC21`)
+- `SUBID` = Subject ID (e.g., `NAV900`, `BNC99`)
 - `C` or `S` = Optional run marker (Computer or Scanner)
 - `_N` = Optional run number for repeat runs (e.g., `_2`, `_3`)
 
 **Multiple runs per subject:** If a subject has multiple runs (e.g., scanner and computer), add `C` or `S` after the subject ID:
 
 ```
-NAV066/
-├── coordinates_NAV066C.csv   ← Computer/desktop run
-├── coordinates_NAV066S.csv   ← Scanner run
-├── preferences_NAV066C.csv
-└── preferences_NAV066S.csv
+NAV900/
+├── coordinates_NAV900C.csv   ← Computer/desktop run
+├── coordinates_NAV900S.csv   ← Scanner run
+├── preferences_NAV900C.csv
+└── preferences_NAV900S.csv
 ```
 
 **Repeat runs:** If a run was repeated, add a number suffix:
 
 ```
-NAV090/
-├── coordinates_NAV090S.csv     ← First scanner run
-├── coordinates_NAV090S_2.csv   ← Second scanner run (repeat)
-├── preferences_NAV090S.csv
-└── preferences_NAV090S_2.csv
+NAV902/
+├── coordinates_NAV902S.csv     ← First scanner run
+├── coordinates_NAV902S_2.csv   ← Second scanner run (repeat)
+├── preferences_NAV902S.csv
+└── preferences_NAV902S_2.csv
 ```
 
 Note: The pipeline only processes files with "coordinates" (case-insensitive) in the filename for timing analysis. Preference files are processed separately by `run_preference_analysis.py`.
 
 ```
-NAV066/
-├── coordinates_NAV066C.csv   ← ✓ Processed by create_ymaze_timing.py
-├── preferences_NAV066C.csv   ← ✓ Processed by run_preference_analysis.py
-├── NAV066_Log.txt            ← Ignored
+NAV900/
+├── coordinates_NAV900C.csv   ← ✓ Processed by create_ymaze_timing.py
+├── preferences_NAV900C.csv   ← ✓ Processed by run_preference_analysis.py
+├── NAV900_Log.txt            ← Ignored
 ├── notes.docx                ← Ignored
 └── .DS_Store                 ← Ignored
 ```
 
 ## Output Files
 
-For each subject, the original participant number is preserved (e.g., NAV066 → `sub-066`):
+For each subject, the original participant number is preserved (e.g., NAV900 → `sub-900`):
 
 **Single run:**
 ```
@@ -258,11 +258,11 @@ output/
 ├── all_outcomes.csv                    # Aggregated task outcomes (from create_ymaze_outcomes.py)
 ├── all_preferences.csv                 # Aggregated preferences (from run_preference_analysis.py)
 │
-└── sub-066/
-    ├── sub-066_labeled_final.csv       # Full labeled data with trial_num column
-    ├── sub-066_trial_outcomes.csv      # Trial-level outcomes (from create_ymaze_outcomes.py)
-    ├── sub-066_env_outcomes.csv        # Environment-level outcomes (from create_ymaze_outcomes.py)
-    ├── sub-066_task_outcomes.csv       # Task-level outcomes (from create_ymaze_outcomes.py)
+└── sub-900/
+    ├── sub-900_labeled_final.csv       # Full labeled data with trial_num column
+    ├── sub-900_trial_outcomes.csv      # Trial-level outcomes (from create_ymaze_outcomes.py)
+    ├── sub-900_env_outcomes.csv        # Environment-level outcomes (from create_ymaze_outcomes.py)
+    ├── sub-900_task_outcomes.csv       # Task-level outcomes (from create_ymaze_outcomes.py)
     │
     ├── trial_numbers/                  # Raw trial-numbered FSL files
     │   ├── trial_1.txt                 # All 1st trials across environments
@@ -280,7 +280,7 @@ output/
     │   ├── probe.txt                   # Probe trials
     │   └── rest.txt
     │
-    └── sub-066_trajectory.png          # Trajectory visualization
+    └── sub-900_trajectory.png          # Trajectory visualization
 ```
 
 **Multiple runs (C and S):**
@@ -288,24 +288,24 @@ output/
 output/
 ├── all_outcomes.csv                    # Aggregated across all subjects/runs
 │
-└── sub-066/
+└── sub-900/
     ├── C/
-    │   ├── sub-066_labeled_final.csv
-    │   ├── sub-066_trial_outcomes.csv  # Outcome files (from create_ymaze_outcomes.py)
-    │   ├── sub-066_env_outcomes.csv
-    │   ├── sub-066_task_outcomes.csv
-    │   ├── sub-066_trajectory.png
+    │   ├── sub-900_labeled_final.csv
+    │   ├── sub-900_trial_outcomes.csv  # Outcome files (from create_ymaze_outcomes.py)
+    │   ├── sub-900_env_outcomes.csv
+    │   ├── sub-900_task_outcomes.csv
+    │   ├── sub-900_trajectory.png
     │   ├── trial_numbers/
     │   │   └── ...
     │   └── labeled_trials/
     │       └── ...
     │
     └── S/
-        ├── sub-066_labeled_final.csv
-        ├── sub-066_trial_outcomes.csv
-        ├── sub-066_env_outcomes.csv
-        ├── sub-066_task_outcomes.csv
-        ├── sub-066_trajectory.png
+        ├── sub-900_labeled_final.csv
+        ├── sub-900_trial_outcomes.csv
+        ├── sub-900_env_outcomes.csv
+        ├── sub-900_task_outcomes.csv
+        ├── sub-900_trajectory.png
         ├── trial_numbers/
         │   └── ...
         └── labeled_trials/
@@ -460,7 +460,7 @@ options:
   --output-dir, -o      Path to output directory (default: ./output)
   --subject-prefix, -p  Prefix for subject IDs (default: sub)
                         Numbers are extracted from folder names:
-                        NAV066 → sub-066, NAV123 → sub-123
+                        NAV900 → sub-900, NAV903 → sub-903
   --debug               Save intermediate processing files
   --no-plots            Skip trajectory visualizations
   --verbose, -v         Enable verbose logging
@@ -520,7 +520,7 @@ options:
 - Specify the path explicitly: `--output-dir /your/path/to/output`
 
 ### "No coordinate file found"
-- Check that files follow the naming convention: `coordinates_SUBID.csv` (e.g., `coordinates_NAV066.csv`)
+- Check that files follow the naming convention: `coordinates_SUBID.csv` (e.g., `coordinates_NAV900.csv`)
 - Files must contain "coordinates" (case-insensitive) in the filename
 - Verify files have `.csv` extension
 
@@ -554,7 +554,7 @@ from data_io import load_coordinates
 from processing import detect_teleportations, label_trials, extract_timing
 
 # Load data
-df = load_coordinates("/path/to/coordinates_NAV066.csv")
+df = load_coordinates("/path/to/coordinates_NAV900.csv")
 
 # Detect teleportations
 teleport_df, events = detect_teleportations(df)
@@ -575,7 +575,7 @@ print(f"Max trial number: {timing.max_trial_num}")
 from post import calculate_outcome_measures
 
 # After extracting timing (see above)
-outcomes = calculate_outcome_measures(timing, subject_id="sub-066")
+outcomes = calculate_outcome_measures(timing, subject_id="sub-900")
 
 # Access outcome data
 print(f"Total trials: {len(outcomes.trial_outcomes)}")
